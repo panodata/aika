@@ -137,7 +137,8 @@ class TimeIntervalParser:
         """
 
         if ".." in when:
-            return t.cast(trange, when.split(".."))
+            start, end = when.split("..")
+            return dateutil.parser.isoparse(start.strip()), dateutil.parser.isoparse(end.strip())
 
         if "Q" in when:
             year, quarter = when.split("Q")
