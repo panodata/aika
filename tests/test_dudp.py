@@ -7,6 +7,18 @@ from aika import TimeInterval
 from tests.conftest import TESTDRIVE_DATETIME
 
 
+def test_dot_range(ti):
+    value = "2025-02-10..2025-02-28"
+    interval = ti.parse(value)
+    assert interval == TimeInterval(dt.datetime(2025, 2, 10), dt.datetime(2025, 2, 28))
+    assert interval.githubformat() == value
+
+
+def test_dot_range_with_times(ti):
+    interval = ti.parse("2024-02-29T12:00:00..2024-03-01T15:30:00")
+    assert interval == TimeInterval(dt.datetime(2024, 2, 29, 12), dt.datetime(2024, 3, 1, 15, 30))
+
+
 def test_week_calendar(ti):
     """
     Test calendar weeks.
